@@ -1,6 +1,6 @@
-# SOLAMA Recovery Proof
+![SOLAMA AI — Recovery Proof](docs/header.svg)
 
-Can one missing packet be restored without the original model file? This repository checks that property in two ways. A Node.js test uses signed V3 packet data. A Lean theorem proves the underlying XOR identity for arbitrary packet widths.
+Recover a missing V3 packet from 63 surviving packets and one parity packet. Check the result against signed Solana data, then verify the underlying XOR identity in Lean.
 
 [Lean source](Recovery.lean) · [First data transaction](https://solscan.io/tx/5Sotk5nH2zTcSoypdyjA18eLP1cKuRzixZ8KjZyL59xrwcLPiybnbzWynkJvBghyzLjv1dFCVUukenp4bVfUKqqj) · [Parity transaction](https://solscan.io/tx/4eRpiUvHbdFe6dReqQrNmq7NB2YLyPkfaPLq2raT6UX4JHChQ2s1FNmCMHC4sD7xytPMaNh9LvtwNTSWThTwuVs6)
 
@@ -14,6 +14,8 @@ node --test
 ```
 
 The verifier authenticates 65 signed messages, removes one data packet from the recovery inputs and compares the reconstructed payload with the held-out original. It repeats the experiment for all 64 possible positions.
+
+![XOR the 63 surviving data packets with parity packet 4335 to recover the 1,020 bytes of data packet 37.](docs/figure.svg)
 
 | Input | Value |
 | --- | --- |
