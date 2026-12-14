@@ -1,5 +1,7 @@
 ![SOLAMA AI — Recovery Proof](docs/header.svg)
 
+[![verify](https://github.com/solama-inference/recovery-proof/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/solama-inference/recovery-proof/actions/workflows/verify.yml) [![mainnet](https://github.com/solama-inference/recovery-proof/actions/workflows/mainnet.yml/badge.svg?branch=main)](https://github.com/solama-inference/recovery-proof/actions/workflows/mainnet.yml) · [MIT](LICENSE) · [Releases](https://github.com/solama-inference/recovery-proof/releases)
+
 Recover a missing V3 packet from 63 surviving packets and one parity packet. Check the result against signed Solana data, then verify the underlying XOR identity in Lean.
 
 [Lean source](Recovery.lean) · [First data transaction](https://solscan.io/tx/5Sotk5nH2zTcSoypdyjA18eLP1cKuRzixZ8KjZyL59xrwcLPiybnbzWynkJvBghyzLjv1dFCVUukenp4bVfUKqqj) · [Parity transaction](https://solscan.io/tx/4eRpiUvHbdFe6dReqQrNmq7NB2YLyPkfaPLq2raT6UX4JHChQ2s1FNmCMHC4sD7xytPMaNh9LvtwNTSWThTwuVs6)
@@ -33,6 +35,8 @@ The group digest covers the 64 ordered data payloads followed by the parity payl
 
 ## Check the theorem
 
+![From signed packets to one reconstructed payload](docs/pipeline.svg)
+
 With [Elan](https://github.com/leanprover/elan) installed, the toolchain file selects Lean 4.36.0. The first run may download the compiler. The proof uses only the standard library.
 
 ```sh
@@ -47,3 +51,13 @@ The theorem assumes intact parity and exactly one missing data packet with all s
 
 The fixture contains the first recovery group only. The verifier checks signatures, coordinates and pinned hashes offline. For independent finality checks, compare the signed bytes with successful finalized [getTransaction](https://solana.com/docs/rpc/http/gettransaction) responses. See [SECURITY.md](SECURITY.md).
 
+
+## Check the mainnet sample
+
+Run `node mainnet.mjs` to compare the first data packet and its parity packet with finalized transactions. The command uses the public Solana mainnet endpoint and makes at most three read-only requests, including a genesis check. There are no retries or private RPC settings.
+
+[GitHub Actions results](https://github.com/solama-inference/recovery-proof/actions/workflows/mainnet.yml) show the check time, slot and transaction links in each successful run summary. The workflow runs on pushes to main and by manual request. A public endpoint may be unavailable or rate-limited. A successful sample covers only the two named transactions.
+
+## License
+
+The [MIT license](LICENSE) applies to the original verification code and Lean proof. It does not grant rights to model weights, transaction fixtures, third-party materials or SOLAMA branding. See [NOTICE.md](NOTICE.md) for upstream terms.
